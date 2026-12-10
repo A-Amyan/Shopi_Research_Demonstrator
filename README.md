@@ -12,6 +12,13 @@ The demo compares direct local Qwen recommendations with product decisions check
 
 The comparison uses 100 synthetic English questions and 200 actual local model responses. The figures describe this fixture and configuration. See the [methodology](research/demonstrator/EVALUATION_METHODOLOGY.md), [results](research/demonstrator/EVALUATION_RESULTS.md), and [limitations](research/demonstrator/LIMITATIONS.md).
 
+## Author and academic contact
+
+**Ayman Amyan** — Project Developer and Lead Researcher.
+For academic inquiries, see [Ayman Amyan's public GitHub profile](https://github.com/A-Amyan).
+
+The [copyright and use notice](COPYRIGHT.md) covers the original code and materials in this research sample.
+
 ## Review the sample
 
 - [Four-minute video with English narration](https://a-amyan.github.io/Shopi_Research_Demonstrator/) and [transcript](research/demonstrator/demo/TRANSCRIPT.md)

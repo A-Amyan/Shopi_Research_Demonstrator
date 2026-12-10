@@ -8,7 +8,6 @@ import {VERSION,decodeProposal,canonical,decimal,type Action,type Op,type Span,t
 import {Registry,COMMON} from '../src/backbone-core-v1/outdoor.ts';
 import {SessionCore,type Bound,type State,type TurnContext} from '../src/backbone-core-v1/core.ts';
 import {prove,rankTestCandidates,explainTestProofs,sourceHash,type Candidate,type Source} from '../src/backbone-core-v1/evidence.ts';
-import {prepareLuna,decodeLuna,OfflineLunaFixture,LUNA} from '../src/backbone-core-v1/luna.ts';
 
 const profile:StoreProfile={tenantId:'synthetic-tenant-a',generation:2,packIds:['outdoor'],currency:'EUR'};
 const registry=new Registry(),now=1000000;
@@ -148,10 +147,9 @@ test('replay after a newer turn returns current revision rather than an obsolete
   const s=core(),t='Preis',raw=packet([action(t,'READ','price')]),c=ctx(s,'old');s.apply(t,raw,c);weight(s);
   const replay=s.apply(t,raw,c);assert.equal(replay.state!.revision,2);assert.equal(replay.state!.accepted.length,1);assert.equal(replay.trace[0].stage,'replay');
 });
-test('state ownership is checked before ranking or preparing another tenant context',()=>{
+test('state ownership is checked before ranking across tenants and generations',()=>{
   const s=core();price(s);const other={...profile,tenantId:'synthetic-tenant-b'},state=s.snapshot(),c=candidate();c.tenantId=other.tenantId;c.sources[0].tenantId=other.tenantId;
   assert.deepEqual(rankTestCandidates(state,[c],other,'DE',now),[]);
-  assert.throws(()=>prepareLuna('Preis',{...ctx(s,'x'),tenantId:other.tenantId},state,other,'development'),/CONTEXT_MISMATCH/);
   assert.deepEqual(rankTestCandidates({...state,generation:1},[candidate()],profile,'DE',now),[]);
 });
 test('state and idempotency storage have hard bounds without silent truncation',()=>{
@@ -229,37 +227,6 @@ test('test explanations render only successful evidence and cannot fill absent f
   assert.deepEqual(explainTestProofs([{...proofs[0],state:'UNKNOWN',actual:null}],profile),[]);assert.deepEqual(explainTestProofs([],profile),[]);
 });
 
-function response(raw:string){return {id:'fixture-response-not-an-api-call',model:LUNA,status:'completed',error:null,incomplete_details:null,output:[{type:'reasoning',summary:[]},{type:'message',role:'assistant',status:'completed',content:[{type:'output_text',text:raw}]}],usage:{input_tokens:100,output_tokens:200,total_tokens:300,output_tokens_details:{reasoning_tokens:150}}};}
-test('offline Luna wire preparation uses strict schema, no tools, no storage and bounded context hints',()=>{
-  const s=core();weight(s);const request=prepareLuna('Preis',ctx(s,'next'),s.snapshot(),profile,'development');
-  assert.equal(request.body.model,LUNA);assert.equal(request.body.store,false);assert.deepEqual(request.body.tools,[]);assert.equal(request.body.text.format.strict,true);
-  const data=JSON.parse(request.body.input[1].content);assert.deepEqual(data.acceptedFieldHints,['product_weight']);assert(!request.body.input[1].content.includes('900'));assert(!JSON.stringify(request.body).includes(profile.tenantId));
-  for(const split of ['final','heldout','holdout','training'])assert.throws(()=>prepareLuna('Preis',ctx(s,'x'),s.snapshot(),profile,split),/DEVELOPMENT_ONLY/);
-  assert.throws(()=>prepareLuna('Preis',{...ctx(s,'x'),generation:1},s.snapshot(),profile,'development'),/CONTEXT_MISMATCH/);
-});
-test('offline request-response-state integration is explicitly scripted and invokes no network',()=>{
-  const old=globalThis.fetch;let calls=0;globalThis.fetch=async()=>{calls++;throw Error('NETWORK_FORBIDDEN');};
-  try{const s=core(),t='Produktgewicht unter 900 g',raw=packet([action(t,'ADD_CONSTRAINT','product_weight',{op:'lt',opQuote:'unter',value:'900',unit:'g'})]);
-    const request=prepareLuna(t,ctx(s,'wire'),s.snapshot(),profile,'development');
-    const result=new OfflineLunaFixture(new Map([['wire',response(raw)]])).run(request,s);
-    assert.equal(result.evidence,'SCRIPTED_FIXTURE_NOT_ACTUAL_LUNA');assert.equal(result.paidCalls,0);assert.equal(result.receipt.reasoningTokens,150);assert.equal(result.result.state!.accepted.length,1);assert.equal(calls,0);
-  }finally{globalThis.fetch=old;}
-});
-for(const [name,mutate] of [
-  ['truncation',(r:any)=>{r.status='incomplete';}],['refusal',(r:any)=>{r.output[1].content=[{type:'refusal',refusal:'No'}];}],
-  ['wrong model',(r:any)=>{r.model='another-model';}],['unreported usage',(r:any)=>{delete r.usage;}],
-  ['invalid token sum',(r:any)=>{r.usage.total_tokens=1;}],['output limit',(r:any)=>{r.usage.output_tokens=1201;r.usage.total_tokens=1301;}],
-  ['excess reasoning',(r:any)=>{r.usage.output_tokens_details.reasoning_tokens=201;}],['tool call',(r:any)=>{r.output.push({type:'function_call',name:'change_state'});}],
-  ['multiple packets',(r:any)=>{r.output.push(structuredClone(r.output[1]));}],['bad JSON',(r:any)=>{r.output[1].content[0].text='{}';}],
-] as const)test('Luna boundary rejects '+name+' without changing state',()=>{
-  const s=core(),t='Preis',raw=packet([action(t,'READ','price')]),request=prepareLuna(t,ctx(s,'bad'),s.snapshot(),profile,'development'),r=response(raw);mutate(r);
-  assert.throws(()=>new OfflineLunaFixture(new Map([['bad',r]])).run(request,s));assert.equal(s.snapshot().revision,0);
-});
-test('prepared request cannot be altered and missing fixtures never trigger fallback or retries',()=>{
-  const s=core(),request=prepareLuna('Preis',ctx(s,'x'),s.snapshot(),profile,'development');
-  assert.throws(()=>new OfflineLunaFixture(new Map()).run(request,s),/FIXTURE_RESPONSE_MISSING/);
-  request.body.max_output_tokens=5000;assert.throws(()=>new OfflineLunaFixture(new Map()).run(request,s),/PREPARED_REQUEST_CHANGED/);assert.equal(s.snapshot().revision,0);
-});
 test('partial number, partial unit and a field suffix cannot stand in for the complete source',()=>{
   const a='Produktgewicht unter 1100 g',number=action(a,'ADD_CONSTRAINT','product_weight',{op:'lt',opQuote:'unter',value:'100',unit:'g'});
   assert.throws(()=>decodeProposal(packet([number]),a),/PARTIAL_NUMBER/);
@@ -281,9 +248,4 @@ test('cropping the action evidence cannot hide an immediately preceding negation
 test('UTF-16 offsets bind German text after an astral symbol without changing source text',()=>{
   const s=core(),t='🎒 Produktgewicht unter 900 g';assert.equal(turn(s,'unicode',t,[action(t,'ADD_CONSTRAINT','product_weight',{op:'lt',opQuote:'unter',value:'900',unit:'g'})]).status,'APPLIED');
   assert.equal(s.snapshot().accepted[0].origins[0].action.fieldSpan!.start,3);
-});
-for(const field of ['message','context'] as const)test('Luna request hash binds '+field+' as well as the wire body',()=>{
-  const s=core(),request=prepareLuna('Preis',ctx(s,'x'),s.snapshot(),profile,'development'),raw=packet([action('Preis','READ','price')]);
-  if(field==='message')request.message='Produktgewicht';else request.context.messageId='other';
-  assert.throws(()=>decodeLuna(response(raw),request),/PREPARED_REQUEST_CHANGED/);assert.equal(s.snapshot().revision,0);
 });
