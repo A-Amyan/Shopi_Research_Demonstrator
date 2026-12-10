@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shopi Research Demonstrator | Video</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #172521; background: #f5f7f4; }
+    body { margin: 0; }
+    main { max-width: 62rem; margin: auto; padding: clamp(1rem, 5vw, 3rem); }
+    h1 { font-size: clamp(1.7rem, 5vw, 2.8rem); margin: 0 0 .45rem; line-height: 1.12; }
+    p { margin: 0 0 1.25rem; line-height: 1.5; }
+    video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #101714; border-radius: .65rem; }
+    nav { display: flex; flex-wrap: wrap; column-gap: 1.35rem; row-gap: .6rem; margin-top: 1.15rem; }
+    a { color: #175642; text-underline-offset: .16em; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Shopi Research Demonstrator</h1>
+    <p>Evidence-grounded outdoor product recommendations. English narration and captions, 4:09.</p>
+    <video controls playsinline preload="metadata" aria-label="Shopi research demonstration">
+      <source src="shopi-research-demonstrator.mp4" type="video/mp4">
+      <track src="captions.en.vtt" kind="captions" srclang="en" label="English">
+    </video>
+    <nav aria-label="Demonstration resources">
+      <a href="shopi-research-demonstrator.mp4" download>Download the video</a>
+      <a href="https://github.com/A-Amyan/Shopi_Research_Demonstrator/blob/main/research/demonstrator/demo/TRANSCRIPT.md">Transcript</a>
+      <a href="https://github.com/A-Amyan/Shopi_Research_Demonstrator/blob/main/research/demonstrator/EVALUATION_RESULTS.md">Evaluation results</a>
+      <a href="https://github.com/A-Amyan/Shopi_Research_Demonstrator">GitHub repository</a>
+    </nav>
+  </main>
+</body>
+</html>
