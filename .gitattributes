@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.png binary
+*.mp4 binary
+phase_cde/src/backbone-core-v1/*.ts -text

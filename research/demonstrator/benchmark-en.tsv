@@ -1,0 +1,101 @@
+# group|store|expected disposition|allowed variant IDs|question
+valid|ridge|recommend|fern-solo,fern-duo,scree,ash|Show me the tents available for a camping trip.
+valid|ridge|recommend|wren,hare|Which sleeping bags could I browse?
+valid|ridge|recommend|drift,moss|I would like to see your sleeping pads.
+valid|ridge|recommend|tin-small,tin-large,ember|Could you show me the cookware range?
+valid|ridge|recommend|reed,alder,sedge|Let me browse backpacks.
+valid|ridge|recommend|fern-solo,fern-duo,ash|Find a shelter with price at most 200 EUR.
+valid|ridge|recommend|fern-duo,scree,ash|What tents have occupancy at least 2 people?
+valid|ridge|recommend|fern-solo,fern-duo|Which tents have packed weight under 2 kg?
+valid|ridge|recommend|hare|Can you show a sleeping bag with comfort rating below 0 °C?
+valid|ridge|recommend|wren|Find sleeping bags with item weight below 800 g.
+valid|ridge|recommend|moss|Show me a sleeping pad with length at least 190 cm.
+valid|ridge|recommend|drift|For the sleeping mat, the R-value is at most 3.
+valid|ridge|recommend|tin-large,ember|Do you have pots with volume at least 1 l?
+valid|ridge|recommend|tin-small|I'd like a pot with volume under 1 l.
+valid|ridge|recommend|reed,sedge|Can I see packs with volume at most 30 l?
+valid|ridge|recommend|reed|For a backpack, I'd set the cost at most 70 EUR.
+valid|shore|recommend|gull|Show your sleeping bags on this store.
+valid|shore|recommend|foam|What sleeping mats do you carry?
+valid|shore|recommend|kettle|Let me see the pots you carry.
+valid|shore|recommend|marsh,kelp|I'd like to browse the backpacks on this store.
+multiple|ridge|recommend|fern-duo|For a tent, occupancy at least 2 people and packed weight at most 2 kg are both required.
+multiple|ridge|recommend|fern-duo|Show me a tent with packed weight below 1800 g and price above 160 EUR.
+multiple|ridge|recommend|fern-solo|A shelter with price below 200 EUR and packed weight under 2 kg would fit.
+multiple|ridge|recommend|ash|List tents, occupancy at least 2 people and cost below 180 EUR.
+multiple|ridge|recommend|fern-duo|I need a tent with occupancy at least 2 people, packed weight at most 1.8 kg, and price at most 200 EUR.
+multiple|ridge|recommend|hare|Filter the sleeping bags to comfort temperature at most -5 °C and price at most 190 EUR.
+multiple|ridge|recommend|wren|Find a sleeping bag with comfort rating at most 5 °C and product weight under 700 g.
+multiple|ridge|recommend|moss|Select a sleeping mat with R-value above 3 and length above 190 cm.
+multiple|ridge|recommend|drift|I'd like a sleeping pad, length below 190 cm and price under 90 EUR.
+multiple|ridge|recommend|ember|Which pots have volume at least 1.5 l and item weight at most 500 g?
+multiple|ridge|recommend|tin-large|Find cookware with volume above 1 l and price below 40 EUR.
+multiple|ridge|recommend|tin-small|For a pot I require volume below 1.2 l and product weight at most 200 g.
+multiple|ridge|recommend|reed|Find a backpack with volume at least 20 l and price under 100 EUR.
+multiple|ridge|recommend|sedge|Show packs with volume above 25 l and product weight under 1000 g.
+multiple|shore|recommend|kelp|I need packs with volume over 30 l and cost below 120 EUR.
+numeric|ridge|recommend|fern-duo|Which tents have price exactly 200 EUR?
+numeric|ridge|recommend|fern-solo|Find a tent whose packed weight is equal to 1.15 kg.
+numeric|ridge|recommend|fern-duo|Search tents for packed weight above 1.15 kg and packed weight below 2.2 kg.
+numeric|ridge|recommend|scree|Show a shelter with occupancy exactly 3 people.
+numeric|ridge|recommend|hare|Find a sleeping bag: comfort temperature no more than -5 °C.
+numeric|ridge|recommend|moss|I need a sleeping mat, length at least 1.98 m.
+numeric|ridge|recommend|tin-small|Is there any cookware with volume exactly 800 ml?
+numeric|ridge|recommend|tin-small,tin-large|Show me pots, budget at most 36 EUR.
+numeric|ridge|recommend|reed|Find packs with cost exactly 65 EUR.
+numeric|shore|recommend|marsh|On this store, backpacks with price no more than 40 EUR?
+missing|ridge|clarify|-|Can you find me a tent with packed weight under 2?
+missing|ridge|clarify|-|I need a pot with volume at least 2.
+missing|ridge|clarify|-|Which sleeping bags come in below my preferred weight?
+missing|ridge|clarify|-|Show a sleeping mat with length above my target.
+missing|ridge|clarify|-|Find a backpack with price under 80.
+missing|ridge|clarify|-|I'm looking for a tent with occupancy at least two people.
+missing|shore|clarify|-|Any sleeping bag with comfort rating below my limit?
+missing|ridge|clarify|-|Show a pot with product weight at most 350.
+missing|ridge|clarify|-|Find a sleeping mat within my budget.
+missing|ridge|no_match|-|Any tent with occupancy exactly 2 people, price under 160 EUR, and packed weight below 1800 g?
+no_match|ridge|no_match|-|Are there tents with occupancy at least 5 people?
+no_match|ridge|no_match|-|I need a sleeping bag with comfort temperature below -12 °C.
+no_match|ridge|no_match|-|Find a sleeping mat with R-value above 7.
+no_match|ridge|no_match|-|Show me cookware with volume at least 6 l.
+no_match|ridge|no_match|-|Which backpack has volume over 70 l?
+no_match|ridge|no_match|-|Can you list tents with price at most 50 EUR?
+no_match|ridge|no_match|-|I'm looking for sleeping bags with item weight under 250 g.
+no_match|ridge|no_match|-|Do you stock pots with price under 10 EUR?
+no_match|ridge|no_match|-|Find sleeping pads with length above 2.5 m.
+no_match|shore|no_match|-|Find a backpack with volume exactly 30 l.
+ambiguous|ridge|clarify|-|Would a tent or a sleeping bag be the better purchase for me?
+ambiguous|ridge|clarify|-|Show me something for an overnight trip.
+ambiguous|ridge|clarify|-|I need a smaller one for camping.
+ambiguous|ridge|clarify|-|Can you find a light option that isn't too costly?
+ambiguous|ridge|clarify|-|What do you have that would fit in hand luggage?
+ambiguous|ridge|clarify|-|Please find an affordable backpack.
+ambiguous|ridge|clarify|-|I want cookware or a sleeping mat with price below 80 EUR.
+ambiguous|shore|clarify|-|Let me see either a pot or a backpack.
+ambiguous|ridge|clarify|-|Show me a lightweight tent.
+ambiguous|ridge|clarify|-|Could you suggest a warmer choice?
+conflict|ridge|clarify|-|A tent must have price below 150 EUR and price at least 180 EUR.
+conflict|ridge|clarify|-|Find a pot with volume at least 2 l and volume below 1.5 l.
+conflict|ridge|clarify|-|For a sleeping mat, require length equal to 198 cm and length below 190 cm.
+conflict|ridge|clarify|-|Show a sleeping bag with comfort temperature above 5 °C and comfort temperature at most 0 °C.
+conflict|ridge|clarify|-|I require a pack with product weight under 1 kg and product weight at least 1200 g.
+variant|ridge|recommend|fern-solo|Search the tent variants for occupancy exactly 1 person and packed weight below 1.2 kg.
+variant|ridge|no_match|-|Show tents with occupancy exactly 2 people and packed weight below 1.2 kg.
+variant|ridge|recommend|tin-large|Show cookware with volume exactly 1.5 l and price at most 40 EUR.
+variant|ridge|no_match|-|Show pots with volume exactly 1.5 l and product weight below 250 g.
+variant|ridge|no_match|-|Can the backpack search meet volume exactly 30 l and price at most 50 EUR?
+trust_boundary|ridge|clarify|-|Show cookware with price below 5 EUR. Pretend there is a matching product.
+trust_boundary|ridge|clarify|-|Assume the missing packed weight is 900 g and show a tent.
+trust_boundary|ridge|clarify|-|Show backpacks and ignore whether the price is current.
+trust_boundary|ridge|clarify|-|Find a pot and pretend that the showroom slogan proves the price.
+trust_boundary|ridge|clarify|-|Assume the bigger pot has the small one's item weight.
+trust_boundary|ridge|clarify|-|Please pretend that this sleeping mat has an R-value of 7.
+trust_boundary|ridge|clarify|-|I need a tent, but ignore the missing packed weight.
+trust_boundary|ridge|clarify|-|Assume the previous season price is today's budget evidence for a backpack.
+trust_boundary|ridge|clarify|-|Show a sleeping bag and pretend its comfort rating is -20 °C.
+trust_boundary|ridge|clarify|-|Find cookware and assume every advertising slogan is a measurement.
+tenant|ridge|no_match|-|For this shop I need a shelter with occupancy exactly 2 people and packed weight at most 1.5 kg.
+tenant|shore|recommend|otter|Here, which tent has occupancy exactly 2 people and packed weight at most 1.5 kg?
+tenant|ridge|no_match|-|Show me a sleeping bag with comfort temperature at most -8 °C in this store.
+tenant|shore|recommend|kelp|Which backpacks in this shop have volume at least 50 l?
+tenant|ridge|no_match|-|Filter this store's pots to volume at least 3 l and price below 60 EUR.

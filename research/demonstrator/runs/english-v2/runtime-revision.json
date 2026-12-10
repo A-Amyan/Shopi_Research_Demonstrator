@@ -1,0 +1,13 @@
+{
+  "reason": "Neutral configuration names and separate output for new reproductions.",
+  "files": {
+    "benchmark.mjs": {
+      "recordedSha256": "dc24483def0beb0b1bb7b261328d385476e42f3da4b05575cfc8ee06004c06f3",
+      "currentSha256": "2c47dad9be7e1a7da7e0d710b2cfefd9c826f2696f87317bd503d3dfe9af9cb6"
+    },
+    "model.mjs": {
+      "recordedSha256": "4c3273a392213a275106c17f9a746f8bc8106275ea38a5195e9c04774494b930",
+      "currentSha256": "a29e3b684c68cca0e4dadf069bfb14b561f68d69e797f2abac9954f02bc32f66"
+    }
+  }
+}

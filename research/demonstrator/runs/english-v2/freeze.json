@@ -1,0 +1,25 @@
+{
+  "identity": {
+    "model": "qwen3:1.7b",
+    "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+    "quantization": "Q4_K_M",
+    "ollama": "0.35.1"
+  },
+  "options": {
+    "num_ctx": 2048,
+    "num_predict": 64,
+    "temperature": 0,
+    "seed": 777
+  },
+  "hashes": {
+    "catalog.mjs": "f9a1b1de51e5739fd272bfa44b400bc8d9a9574c5de3a07b91242c7c9d609364",
+    "backbone.mjs": "9443b7728083fd1e63fc12ebcd057a203f75b253d3fc5abffce09011ba9f42b4",
+    "model.mjs": "4c3273a392213a275106c17f9a746f8bc8106275ea38a5195e9c04774494b930",
+    "benchmark.mjs": "dc24483def0beb0b1bb7b261328d385476e42f3da4b05575cfc8ee06004c06f3",
+    "benchmark-en.tsv": "2b3f7fd812b11b88c0db73bdbbccf62521c59d38c405b032c4de27b204a2e26a",
+    "../../phase_cde/src/backbone-core-v1/contracts.ts": "50a4c0a80808290d02c1b643c4a5f19568f38d48e5bc81505790bdff82a9f8bb",
+    "../../phase_cde/src/backbone-core-v1/core.ts": "8453797c3bbac67ec98aed54680edf3267abd04c7a000eeae5354d2252bc2173",
+    "../../phase_cde/src/backbone-core-v1/evidence.ts": "7ad614c2afddf31d03963286de120c9e1d1144f1f78d705b9563643e615fc2ca",
+    "../../phase_cde/src/backbone-core-v1/outdoor.ts": "95ac8182a05c2ce7fa07e75dff32a9cc4711330978c9a9b80b68cba66d1161c4"
+  }
+}

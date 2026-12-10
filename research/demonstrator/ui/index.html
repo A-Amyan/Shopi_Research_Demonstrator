@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shopi | Research Demonstrator</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/client.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <span class="brand">Shopi<span>.</span></span>
+      <span class="environment">Research demonstrator · Local inference</span>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="intro">
+      <p class="eyebrow">Evidence-grounded shopping</p>
+      <h1>Trace a shopping decision.</h1>
+      <p>Ask an Outdoor shopping question. Compare Qwen’s direct answer with a contract-checked decision backed by variant-level evidence.</p>
+    </div>
+    <section class="input-panel" aria-label="Comparison inputs">
+      <form id="form">
+        <label for="store">Synthetic store</label>
+        <select id="store">
+          <option value="ridge">Ridge Outdoor</option>
+          <option value="shore">Shore Outdoor</option>
+        </select>
+        <label for="question">Shopper question</label>
+        <textarea id="question" maxlength="500" required>Find a tent with occupancy at least 2 people and packed weight below 1.9 kg.</textarea>
+        <div class="controls">
+          <button type="submit" class="primary" id="submit">Run comparison <span aria-hidden="true">→</span></button>
+          <p id="status" role="status"></p>
+        </div>
+      </form>
+      <div class="scenarios">
+        <h2>Example questions</h2>
+        <button type="button" class="sample" data-example="match">Multiple requirements</button>
+        <button type="button" class="sample" data-example="unknown">Missing variant evidence</button>
+        <button type="button" class="sample" data-example="conflict">Conflicting constraints</button>
+        <button type="button" class="sample" data-example="scope">Different store scope</button>
+      </div>
+    </section>
+    <section id="results" class="results" aria-label="Comparison results" hidden>
+      <article id="backbone" class="result"></article>
+      <article id="baseline" class="result baseline"></article>
+    </section>
+    <details class="catalog">
+      <summary>Inspect the selected store catalog</summary>
+      <div id="catalog"></div>
+    </details>
+  </main>
+  <footer class="shell">Shopi V7 · English single-turn research prototype · Synthetic catalog</footer>
+</body>
+</html>

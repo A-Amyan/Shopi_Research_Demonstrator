@@ -1,0 +1,6 @@
+# Preserve exact bytes pinned in the benchmark freeze.
+catalog.mjs -text whitespace=cr-at-eol
+backbone.mjs -text whitespace=cr-at-eol
+model.mjs -text whitespace=cr-at-eol
+benchmark.mjs -text whitespace=cr-at-eol
+benchmark-en.tsv -text whitespace=cr-at-eol
