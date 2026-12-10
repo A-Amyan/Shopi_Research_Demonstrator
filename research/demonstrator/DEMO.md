@@ -1,6 +1,6 @@
 # Demonstration walkthrough
 
-[Narrated video (4:09)](demo/shopi-research-demonstrator.mp4) · [English captions](demo/captions.en.vtt) · [Transcript](demo/TRANSCRIPT.md)
+[Narrated video (4:09)](https://a-amyan.github.io/Shopi_Research_Demonstrator/) · [English captions](demo/captions.en.vtt) · [Transcript](demo/TRANSCRIPT.md)
 
 [Screenshot of the live local comparison](runs/demo-desktop.png)
 

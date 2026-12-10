@@ -14,7 +14,7 @@ The comparison uses 100 synthetic English questions and 200 actual local model r
 
 ## Review the sample
 
-- [Four-minute video with English narration](research/demonstrator/demo/shopi-research-demonstrator.mp4) and [transcript](research/demonstrator/demo/TRANSCRIPT.md)
+- [Four-minute video with English narration](https://a-amyan.github.io/Shopi_Research_Demonstrator/) and [transcript](research/demonstrator/demo/TRANSCRIPT.md)
 - [Local launch and benchmark replay](research/demonstrator/README.md)
 - [Architecture](research/demonstrator/ARCHITECTURE.md) and [research objectives](research/demonstrator/RESEARCH_OBJECTIVES.md)
 - [Security and evidence checks](research/demonstrator/SECURITY_EVALUATION.md) and [CPU and memory profile](research/demonstrator/RESOURCE_EVALUATION.md)

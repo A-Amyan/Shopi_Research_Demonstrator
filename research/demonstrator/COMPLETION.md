@@ -11,6 +11,6 @@
 | Latency, CPU and memory | [Benchmark latency](EVALUATION_RESULTS.md), [process-tree resource profile](RESOURCE_EVALUATION.md) |
 | English research documentation | [Research index](README.md) |
 | Reproducible run and saved-output verification | [Reproduction commands](README.md), [offline verifier](verify-run.mjs) |
-| Short demonstration video | [Video](demo/shopi-research-demonstrator.mp4), [English captions](demo/captions.en.vtt), [transcript](demo/TRANSCRIPT.md) |
+| Short demonstration video | [Video](https://a-amyan.github.io/Shopi_Research_Demonstrator/), [English captions](demo/captions.en.vtt), [transcript](demo/TRANSCRIPT.md) |
 
 The sample reuses the bounded `backbone-core-v1` contract and proof components. The checked-in model manifest pins those exact source files. The hosted repository is scoped to the research sample, synthetic cases and reproducible evidence. The commercial application, Shopify connector configuration, merchant data, deployment environments and model weights belong outside this sample.
